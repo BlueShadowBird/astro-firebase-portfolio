@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ActivityHistory from '../../../components/ActivityHistory.astro';
+import { getPortfolio, type Language } from '../../../lib/content';
+import { copy } from '../../../lib/i18n';
+export function getStaticPaths() { return ['en', 'id'].map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Language; const t = copy[lang];
+const { certifications, activities } = await getPortfolio(); const items = certifications.filter(x => x.data.status === 'published');
+const groups = [
+  ['professional-certification', lang === 'id' ? 'Sertifikasi profesional' : 'Professional Certifications'],
+  ['course-completion', lang === 'id' ? 'Penyelesaian kursus' : 'Course Completion'],
+  ['training-program', lang === 'id' ? 'Pelatihan & program' : 'Training & Programs'],
+];
+const description = lang === 'id' ? 'AWS Certified Cloud Practitioner (kedaluwarsa Juni 2026) dan AWS re/Start Graduate.' : 'AWS Certified Cloud Practitioner (expired June 2026) and AWS re/Start Graduate.';
+---
+<SiteLayout lang={lang} title={`${t.certifications} — Dede Kurniawan`} description={description}>
+  <div class="shell"><header class="page-heading"><span class="eyebrow">{t.learning}</span><h1>{t.certifications}</h1></header>
+    {items.length ? groups.map(([id, label]) => { const grouped = items.filter(item => item.data.category === id); return grouped.length > 0 && <section class="section"><h2>{label}</h2><div class="stack">{grouped.map(item => <article class="card" id={item.data.id}><h3>{item.data.name[lang]}</h3><p>{item.data.issuer[lang]}</p>{item.data.issuedAt && <p>{t.issued}: {item.data.issuedAt}</p>}{item.data.expiresAt && <p>{t.expires}: {item.data.expiresAt}</p>}{item.data.credentialStatus === 'expired' && <span class="card-meta">{t.expired}</span>}{item.data.verificationUrl && <p><a href={item.data.verificationUrl}>{t.verify}</a></p>}<ActivityHistory lang={lang} entityId={item.data.id} activities={activities} /></article>)}</div></section>; }) : <p class="notice">{t.noCredentials}</p>}
+  </div>
+</SiteLayout>

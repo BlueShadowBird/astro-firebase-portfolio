@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { copy } from '../lib/i18n';
+import type { Language } from '../lib/content';
+const { lang, title, description } = Astro.props as { lang: Language; title: string; description: string };
+const t = copy[lang];
+const links = [
+  [t.home, `/${lang}/`], [t.projects, `/${lang}/projects/`], [t.experience, `/${lang}/experience/`],
+  [t.certifications, `/${lang}/certifications/`], [t.about, `/${lang}/about/`], [t.contact, `/${lang}/contact/`],
+];
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101311" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href={`/${lang}/`}>Dede Kurniawan</a>
+        <nav class="nav" aria-label={lang === 'id' ? 'Navigasi utama' : 'Main navigation'}>
+          {links.map(([label, href]) => <a href={href} aria-current={current === href.replace(/\/$/, '') ? 'page' : undefined}>{label}</a>)}
+          <label class="sr-only" for="language-select">{t.language}</label>
+          <select id="language-select" class="language" aria-label={t.language} data-language-switch>
+            <option value="en" selected={lang === 'en'}>EN</option><option value="id" selected={lang === 'id'}>ID</option>
+          </select>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer"><div class="shell">© {new Date().getFullYear()} Dede Kurniawan · {t.updated}</div></footer>
+    <script>
+      import '../scripts/language.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id": "wirecard-application-developer",
+  "title": { "en": "Application Developer", "id": "Application Developer" },
+  "employer": { "en": "PT. Wirecard Technologies Indonesia (DH PT. Aprisma Indonesia)", "id": "PT. Wirecard Technologies Indonesia (DH PT. Aprisma Indonesia)" },
+  "period": { "en": "February 2014 – December 2014 · 11 months", "id": "Februari 2014 – Desember 2014 · 11 bulan" },
+  "sortDate": "2014-02-01",
+  "summary": { "en": "Developed internal and client-facing tools as part of a banking software team, including utilities and enhancements for transaction and reporting systems.", "id": "Mengembangkan alat internal dan untuk klien sebagai bagian dari tim perangkat lunak perbankan, termasuk utilitas dan penyempurnaan sistem transaksi serta pelaporan." },
+  "status": "published",
+  "technologyIds": ["java", "java-ee", "spring-framework", "struts", "mvc", "oracle-database", "postgresql", "weblogic", "websphere", "jboss", "sql", "git", "svn", "rest-api"]
+}

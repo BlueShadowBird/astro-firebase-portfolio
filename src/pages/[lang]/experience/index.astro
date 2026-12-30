@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ActivityHistory from '../../../components/ActivityHistory.astro';
+import { getPortfolio, type Language } from '../../../lib/content';
+import { copy } from '../../../lib/i18n';
+export function getStaticPaths() { return ['en', 'id'].map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Language; const t = copy[lang];
+const { experience, activities } = await getPortfolio(); const roles = experience.filter(x => x.data.status === 'published').sort((a, b) => (b.data.sortDate ?? '').localeCompare(a.data.sortDate ?? ''));
+const description = lang === 'id' ? 'Pengalaman pengembangan aplikasi Java dan dukungan teknis produksi perbankan di PT. Wirecard Technologies Indonesia.' : 'Java application development and banking production technical support experience at PT. Wirecard Technologies Indonesia.';
+---
+<SiteLayout lang={lang} title={`${t.experience} — Dede Kurniawan`} description={description}>
+  <div class="shell"><header class="page-heading"><span class="eyebrow">{t.career}</span><h1>{t.experience}</h1></header>
+    {roles.length ? <div class="stack">{roles.map(role => <article class="card" id={role.data.id}><span class="card-meta">{role.data.period[lang]}</span><h2>{role.data.title[lang]}</h2><p>{role.data.employer[lang]}</p><p>{role.data.summary[lang]}</p><ActivityHistory lang={lang} entityId={role.data.id} activities={activities} /></article>)}</div> : <p class="notice">{t.noExperience}</p>}
+  </div>
+</SiteLayout>
