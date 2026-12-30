@@ -1,0 +1,6 @@
+{
+  "id": "android-xml-layout",
+  "name": { "en": "Android XML layouts", "id": "Layout XML Android" },
+  "category": { "en": "Android Development", "id": "Pengembangan Android" },
+  "contexts": ["project"]
+}

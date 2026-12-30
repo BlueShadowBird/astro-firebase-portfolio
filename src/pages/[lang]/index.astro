@@ -1,0 +1,42 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getPortfolio, type Language } from '../../lib/content';
+import { copy } from '../../lib/i18n';
+import { profile } from '../../data/profile';
+export function getStaticPaths() { return [{ params: { lang: 'en' } }, { params: { lang: 'id' } }]; }
+const lang = Astro.params.lang as Language; const t = copy[lang]; const data = await getPortfolio();
+const projects = data.projects.filter((x) => x.data.status === 'published' && x.data.featured).sort((a, b) => (a.data.featuredPriority ?? 99) - (b.data.featuredPriority ?? 99)).slice(0, 3);
+const events = data.activities.filter((x) => x.data.published).sort((a,b) => (b.data.occurredAt ?? '').localeCompare(a.data.occurredAt ?? '')).slice(0, 5).map((activity) => ({
+  activity,
+  related: activity.data.relatedEntityIds.map((id) => {
+    const project = data.projects.find((item) => item.data.id === id);
+    if (project) return { label: project.data.title[lang], href: `/${lang}/projects/${id}/` };
+    const role = data.experience.find((item) => item.data.id === id);
+    if (role) return { label: role.data.title[lang], href: `/${lang}/experience/#${id}` };
+    const certification = data.certifications.find((item) => item.data.id === id);
+    if (certification) return { label: certification.data.name[lang], href: `/${lang}/certifications/#${id}` };
+    return undefined;
+  }).filter((item): item is { label: string; href: string } => Boolean(item)),
+}));
+const roles = data.experience.filter((x) => x.data.status === 'published').sort((a, b) => (b.data.sortDate ?? '').localeCompare(a.data.sortDate ?? '')).slice(0, 3);
+const certs = data.certifications.filter((x) => x.data.status === 'published').slice(0, 3);
+const techs = data.technologies;
+const categoryOrder = lang === 'en'
+  ? ['Professional Experience — Java / Web Development', 'Android Development', 'Other Technologies']
+  : ['Pengalaman Profesional — Java / Pengembangan Web', 'Pengembangan Android', 'Teknologi Lainnya'];
+const technologyGroups = categoryOrder.map(category => ({ category, items: techs.filter(technology => technology.data.category[lang] === category) })).filter(group => group.items.length > 0);
+const articles = data.articles.filter(x => x.data.featured).slice(0, 3);
+const title = lang === 'id' ? 'Beranda — Dede Kurniawan' : 'Dede Kurniawan — Software Engineer';
+---
+<SiteLayout lang={lang} title={title} description={t.intro}>
+  <div class="shell">
+    <section class="hero"><span class="eyebrow">{t.eyebrow}</span><h1>{t.hero}</h1><p>{t.intro}</p><div class="actions"><a class="button" href={`/${lang}/projects/`}>{t.explore}</a><a class="button secondary" href={`/${lang}/contact/`}>{t.reach}</a></div></section>
+    <section class="section"><div class="section-heading"><h2>{t.featured}</h2><a href={`/${lang}/projects/`}>{t.allProjects} →</a></div>{projects.length ? <div class="grid">{projects.map(p => <a class="card" href={`/${lang}/projects/${p.id}/`}><span class="card-meta">{t.category[p.data.category]}</span><h3>{p.data.title[lang]}</h3><p>{p.data.summary[lang]}</p></a>)}</div> : <p class="notice">{t.pending}</p>}</section>
+    <section class="section"><div class="section-heading"><h2>{t.activity}</h2></div>{events.length ? <div class="timeline">{events.map(({ activity, related }) => <article class="timeline-item"><span class="card-meta">{activity.data.occurredAt}</span><h3>{activity.data.title[lang]}</h3><p>{activity.data.description[lang]}</p>{related.map((item) => <a class="tag" href={item.href}>{item.label}</a>)}{activity.data.externalUrl && <a href={activity.data.externalUrl} target="_blank" rel="noreferrer">{t.externalLink}</a>}</article>)}</div> : <p class="notice">{t.noActivity}</p>}</section>
+    <section class="section"><div class="section-heading"><h2>{t.highlights}</h2><a href={`/${lang}/experience/`}>{t.allExperience} →</a></div>{roles.length ? <div class="grid">{roles.map(role => <article class="card"><span class="card-meta">{role.data.period[lang]}</span><h3>{role.data.title[lang]}</h3><p>{role.data.employer[lang]}</p></article>)}</div> : <p class="notice">{t.noExperience}</p>}</section>
+    <section class="section"><div class="section-heading"><h2>{t.skills}</h2></div>{technologyGroups.length ? <div class="stack">{technologyGroups.map(group => <div><h3>{group.category}</h3><div class="tag-list">{group.items.map(tech => <span class="tag"><span>{tech.data.name[lang]}</span><small>{tech.data.contexts.map(context => context === 'professional' ? (lang === 'id' ? 'pengalaman profesional' : 'professional experience') : context === 'project' ? (lang === 'id' ? 'proyek' : 'project') : (lang === 'id' ? 'eksplorasi' : 'exploration')).join(' · ')}</small></span>)}</div></div>)}</div> : <p class="notice">{t.pending}</p>}</section>
+    <section class="section"><div class="section-heading"><h2>{t.credentials}</h2><a href={`/${lang}/certifications/`}>{t.allCredentials} →</a></div>{certs.length ? <div class="grid">{certs.map(c => <article class="card"><h3>{c.data.name[lang]}</h3><p>{c.data.issuer[lang]}</p>{c.data.credentialStatus === 'expired' && <span class="card-meta">{t.expired}</span>}</article>)}</div> : <p class="notice">{t.noCredentials}</p>}</section>
+    <section class="section"><div class="section-heading"><h2>{t.articles}</h2></div>{articles.length ? <div class="grid">{articles.map(a => <a class="card" href={a.data.url} target="_blank" rel="noreferrer"><span class="card-meta">Medium · {a.data.publishedAt}{a.data.readingTimeMinutes ? ` · ${a.data.readingTimeMinutes} ${lang === 'id' ? 'menit baca' : 'min read'}` : ''}</span><h3>{a.data.title[lang]}</h3>{a.data.summary && <p>{a.data.summary[lang]}</p>}</a>)}</div> : <p class="notice">{t.pending}</p>}</section>
+    <section class="section" id="contact"><div class="section-heading"><h2>{t.contact}</h2></div><p>{t.contactText}</p><p>{profile.workPreference[lang]}</p><a href={`/${lang}/contact/`}>{t.reach} →</a></section>
+  </div>
+</SiteLayout>

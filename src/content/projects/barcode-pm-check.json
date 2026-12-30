@@ -1,0 +1,38 @@
+{
+  "id": "barcode-pm-check",
+  "title": { "en": "Barcode PM Check", "id": "Barcode PM Check" },
+  "summary": { "en": "A barcode-based web application that digitizes vehicle preventive maintenance inspections, replacing paper forms with a centralized system.", "id": "Aplikasi web berbasis barcode yang mendigitalkan proses pemeriksaan preventive maintenance kendaraan, mengganti formulir kertas dengan sistem terpusat." },
+  "category": "professional",
+  "featured": true,
+  "featuredPriority": 3,
+  "status": "published",
+  "technologyIds": ["laravel", "php", "mysql", "html", "javascript", "bootstrap", "blade", "jsqr", "laravel-storage"],
+  "clientContext": { "en": "A subsidiary of Astra International operating in South Sumatra, Indonesia. The company name is anonymized.", "id": "Anak perusahaan Astra International yang beroperasi di Sumatera Selatan, Indonesia. Nama perusahaan dianonimkan." },
+  "role": { "en": "Solo Developer", "id": "Pengembang Tunggal" },
+  "problem": { "en": "The project aimed to digitize the vehicle preventive maintenance inspection process, replacing paper-based forms with a centralized web application.", "id": "Proyek ini bertujuan mendigitalkan proses pemeriksaan preventive maintenance kendaraan, mengganti formulir berbasis kertas dengan aplikasi web terpusat." },
+  "scope": { "en": "The application supported barcode-based vehicle identification, digital inspections with photo documentation, inspection record management, dashboards and reports, filtering, and Excel export.", "id": "Aplikasi ini mendukung identifikasi kendaraan berbasis barcode, inspeksi digital dengan dokumentasi foto, pengelolaan data pemeriksaan, dashboard dan laporan, filter, serta ekspor Excel." },
+  "workflow": [
+    { "en": "Identify a vehicle by scanning its barcode.", "id": "Identifikasi kendaraan dengan memindai barcode." },
+    { "en": "Record the preventive maintenance inspection in a digital form and attach photo documentation.", "id": "Catat pemeriksaan preventive maintenance melalui formulir digital dan lampirkan dokumentasi foto." },
+    { "en": "Review and manage inspection records through summaries, reports, and available filters.", "id": "Tinjau dan kelola catatan pemeriksaan melalui ringkasan, laporan, dan filter yang tersedia." },
+    { "en": "Export inspection information to Excel.", "id": "Ekspor informasi pemeriksaan ke Excel." }
+  ],
+  "features": [
+    { "en": "Vehicle identification through barcode scanning.", "id": "Identifikasi kendaraan melalui pemindaian barcode." },
+    { "en": "Digital inspection forms and inspection data management.", "id": "Formulir pemeriksaan digital dan pengelolaan data inspeksi." },
+    { "en": "Photo documentation.", "id": "Dokumentasi foto." },
+    { "en": "Dashboard with inspection summaries and inspection reports.", "id": "Dashboard ringkasan inspeksi dan laporan pemeriksaan." },
+    { "en": "Filtering by date, vehicle, customer, and mechanic.", "id": "Filter berdasarkan tanggal, kendaraan, pelanggan, dan mekanik." },
+    { "en": "Excel export.", "id": "Ekspor Excel." }
+  ],
+  "contributions": [
+    { "en": "Requirements analysis.", "id": "Analisis kebutuhan." },
+    { "en": "Database design.", "id": "Desain basis data." },
+    { "en": "Backend and frontend development.", "id": "Pengembangan backend dan frontend." },
+    { "en": "Barcode scanning implementation.", "id": "Implementasi pemindaian barcode." },
+    { "en": "Photo upload and storage.", "id": "Unggah dan penyimpanan foto." },
+    { "en": "Dashboard and reporting implementation.", "id": "Implementasi dashboard dan pelaporan." },
+    { "en": "Excel export functionality.", "id": "Fungsi ekspor Excel." }
+  ],
+  "outcome": { "en": "The paper-based inspection process was replaced with a centralized web application. The client's team deployed it, and it was used operationally for several months.", "id": "Proses pemeriksaan berbasis kertas digantikan dengan aplikasi web terpusat. Aplikasi dideploy oleh tim klien dan digunakan secara operasional selama beberapa bulan." }
+}

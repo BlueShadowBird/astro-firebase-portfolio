@@ -1,0 +1,6 @@
+{
+  "id": "mvvm",
+  "name": { "en": "MVVM", "id": "MVVM" },
+  "category": { "en": "Android Development", "id": "Pengembangan Android" },
+  "contexts": ["project"]
+}

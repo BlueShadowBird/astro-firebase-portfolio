@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { type Language } from '../../../lib/content';
+import { copy } from '../../../lib/i18n';
+import { profile } from '../../../data/profile';
+export function getStaticPaths() { return ['en', 'id'].map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Language; const t = copy[lang];
+---
+<SiteLayout lang={lang} title={`${t.contact} — Dede Kurniawan`} description={t.contactText}>
+  <div class="shell"><header class="page-heading"><span class="eyebrow">{t.sayHello}</span><h1>{t.contact}</h1><p>{t.contactText}</p></header>
+    <div class="stack">
+      <p><a href="mailto:dedekurniawan.programmer@gmail.com">{t.email}: dedekurniawan.programmer@gmail.com</a></p>
+      <p><a href="https://www.linkedin.com/in/dede-kurniawan-17952488" target="_blank" rel="noreferrer">LinkedIn ↗</a></p>
+      <p><a href="https://github.com/BlueShadowBird" target="_blank" rel="noreferrer">GitHub ↗</a></p>
+      <p><a href="https://dede-kurniawan.medium.com/" target="_blank" rel="noreferrer">Medium ↗</a></p>
+    </div>
+    <p class="notice">{profile.workPreference[lang]}. {lang === 'id' ? 'Nomor telepon tidak ditampilkan.' : 'Phone number is not published.'}</p>
+  </div>
+</SiteLayout>

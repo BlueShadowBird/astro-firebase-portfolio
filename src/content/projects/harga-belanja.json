@@ -1,0 +1,15 @@
+{
+  "id": "harga-indomaret-alfamart",
+  "title": { "en": "Harga Indomaret dan Alfamart", "id": "Harga Indomaret dan Alfamart" },
+  "summary": { "en": "A published Android app for comparing product prices at Indomaret and Alfamart. Its Google Play listing is available, but the API server is currently unavailable, so the app may not provide its full functionality.", "id": "Aplikasi Android yang telah dipublikasikan untuk membandingkan harga produk di Indomaret dan Alfamart. Aplikasinya tersedia di Google Play, tetapi server API saat ini tidak tersedia sehingga fungsi aplikasi mungkin tidak berjalan sepenuhnya." },
+  "category": "personal",
+  "featured": true,
+  "featuredPriority": 2,
+  "status": "published",
+  "technologyIds": ["android-sdk", "admob"],
+  "links": [
+    { "label": { "en": "Google Play listing", "id": "Halaman Google Play" }, "url": "https://play.google.com/store/apps/details?id=id.web.dedekurniawan.indomaretalfamart" }
+  ],
+  "contribution": { "en": "Personal project. The application is closed source; its implementation details are not published here.", "id": "Proyek personal. Aplikasi ini bersifat closed source; detail implementasinya tidak dipublikasikan di sini." },
+  "verificationNote": { "en": "The exact feature list and implementation technologies still need owner review.", "id": "Daftar fitur dan teknologi implementasi yang tepat masih perlu ditinjau pemilik." }
+}

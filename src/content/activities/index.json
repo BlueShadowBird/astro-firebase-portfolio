@@ -1,0 +1,11 @@
+[
+  {
+    "id": "medium-article-published-clean-architecture-use-cases",
+    "title": { "en": "Published an article about use cases in Android Clean Architecture", "id": "Menerbitkan artikel tentang use case dalam Clean Architecture Android" },
+    "description": { "en": "I shared a reflection on the role of use cases, their relationship with the Single Responsibility Principle, and when they are appropriate.", "id": "Saya membagikan refleksi tentang peran use case, hubungannya dengan Single Responsibility Principle, dan kapan penggunaannya tepat." },
+    "occurredAt": "2025-10-17",
+    "published": true,
+    "relatedEntityIds": [],
+    "externalUrl": "https://dede-kurniawan.medium.com/my-misconception-about-use-cases-in-clean-architecture-android-96571f71c6cd"
+  }
+]

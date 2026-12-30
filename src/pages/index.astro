@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getPortfolio } from '../lib/content';
+await getPortfolio();
+---
+<SiteLayout lang="en" title="Dede Kurniawan — Software Engineer" description="A software engineer's journey from enterprise application support to Android development and ongoing technology exploration.">
+  <div class="shell page-heading"><h1>Welcome</h1><p>Choose a language to continue / Pilih bahasa untuk melanjutkan.</p><p><a href="/en/">English</a> · <a href="/id/">Bahasa Indonesia</a></p></div>
+  <script is:inline>
+    (() => { const saved = localStorage.getItem('portfolio-language'); const browser = navigator.languages?.[0] || navigator.language || ''; const lang = saved === 'id' || (!saved && browser.toLowerCase().startsWith('id')) ? 'id' : 'en'; location.replace('/' + lang + '/'); })();
+  </script>
+</SiteLayout>

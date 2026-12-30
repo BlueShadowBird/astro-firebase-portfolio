@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { getPortfolio, type Language } from '../../../lib/content';
+import { copy } from '../../../lib/i18n';
+export function getStaticPaths() { return [{ params: { lang: 'en' } }, { params: { lang: 'id' } }]; }
+const lang = Astro.params.lang as Language; const t = copy[lang];
+const { projects } = await getPortfolio();
+const items = projects.filter(x => x.data.status === 'published').sort((a, b) => (a.data.featuredPriority ?? 99) - (b.data.featuredPriority ?? 99));
+---
+<SiteLayout lang={lang} title={`${t.projects} — Dede Kurniawan`} description={lang === 'id' ? 'Proyek personal dan profesional.' : 'Selected personal and professional projects.'}>
+  <div class="shell"><header class="page-heading"><span class="eyebrow">{t.portfolio}</span><h1>{t.projects}</h1><p>{t.pending}</p></header>
+    <div class="grid">{items.map(project => <a class="card" href={`/${lang}/projects/${project.data.id}/`}><span class="card-meta">{t.category[project.data.category]}</span><h3>{project.data.title[lang]}</h3><p>{project.data.summary[lang]}</p></a>)}</div>
+  </div>
+</SiteLayout>

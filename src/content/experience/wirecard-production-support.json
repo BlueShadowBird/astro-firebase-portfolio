@@ -1,0 +1,10 @@
+{
+  "id": "wirecard-production-support",
+  "title": { "en": "Production Technical Support", "id": "Production Technical Support" },
+  "employer": { "en": "PT. Wirecard Technologies Indonesia (DH PT. Aprisma Indonesia)", "id": "PT. Wirecard Technologies Indonesia (DH PT. Aprisma Indonesia)" },
+  "period": { "en": "January 2015 – July 2020 · 5 years 7 months", "id": "Januari 2015 – Juli 2020 · 5 tahun 7 bulan" },
+  "sortDate": "2015-01-01",
+  "summary": { "en": "Supported business-critical banking applications for Bank Danamon, ANZ Indonesia, Bank Mandiri, and Bank Resona Perdania. Work included Internet Banking, Mobile Banking, MCM, and payment gateways; production troubleshooting, issue resolution, monitoring, log analysis, and coordination with development and infrastructure teams to maintain service continuity and meet SLAs.", "id": "Mendukung aplikasi perbankan penting bagi Bank Danamon, ANZ Indonesia, Bank Mandiri, dan Bank Resona Perdania. Cakupan aplikasi meliputi Internet Banking, Mobile Banking, MCM, dan payment gateway; pekerjaan mencakup pemecahan masalah produksi, penanganan insiden, pemantauan, analisis log, serta koordinasi dengan tim pengembangan dan infrastruktur untuk menjaga layanan dan memenuhi SLA." },
+  "status": "published",
+  "technologyIds": ["java", "java-ee", "oracle-database", "postgresql", "weblogic", "websphere", "jboss", "sql", "bash", "system-monitoring", "log-analysis", "internal-ticketing"]
+}

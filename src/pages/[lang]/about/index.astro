@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { type Language } from '../../../lib/content';
+import { copy } from '../../../lib/i18n';
+import { profile } from '../../../data/profile';
+export function getStaticPaths() { return ['en', 'id'].map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Language; const t = copy[lang];
+---
+<SiteLayout lang={lang} title={`${t.about} — Dede Kurniawan`} description={t.aboutText}>
+  <article class="shell">
+    <header class="page-heading"><span class="eyebrow">{t.profile}</span><h1>{t.about}</h1><p>{profile.tagline[lang]} · {profile.location[lang]}</p></header>
+    <p style="max-width: 760px; font-size: 1.2rem; color: var(--muted)">{t.aboutText}</p>
+    <section class="section"><h2>{t.education}</h2><article class="card"><h3>{profile.education.degree[lang]}</h3><p>{profile.education.institution[lang]} · {profile.education.period}</p><p>{t.focus}: {profile.education.focus[lang]}</p></article></section>
+    <section class="section"><h2>{t.languages}</h2><div class="grid">{profile.languages.map(language => <article class="card"><h3>{language.name[lang]}</h3><p>{language.proficiency[lang]}</p></article>)}</div></section>
+    <section class="section"><h2>{t.targetRoles}</h2><div class="tag-list">{profile.targetRoles[lang].map(role => <span class="tag">{role}</span>)}</div><p style="margin-top: 18px">{t.workPreference}: {profile.workPreference[lang]}</p></section>
+  </article>
+</SiteLayout>

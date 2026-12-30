@@ -1,0 +1,25 @@
+{
+  "id": "movie-xplorer",
+  "title": { "en": "Movie Xplorer", "id": "Movie Xplorer" },
+  "summary": { "en": "A personal native Android application for discovering and searching movies, published on Google Play Store.", "id": "Aplikasi Android native personal untuk menemukan dan mencari film, telah dipublikasikan di Google Play Store." },
+  "category": "personal",
+  "featured": true,
+  "featuredPriority": 1,
+  "status": "published",
+  "technologyIds": ["kotlin", "android-sdk", "android-xml-layout", "mvvm", "clean-architecture", "repository-pattern", "koin", "room", "retrofit", "kotlin-coroutines", "kotlin-flow", "tmdb-api", "admob"],
+  "links": [
+    { "label": { "en": "GitHub repository", "id": "Repositori GitHub" }, "url": "https://github.com/BlueShadowBird/Android-Movie-Xporer" },
+    { "label": { "en": "Google Play Store", "id": "Google Play Store" }, "url": "https://play.google.com/store/apps/details?id=id.web.dedekurniawan.moviexplorer" }
+  ],
+  "features": [
+    { "en": "Movie discovery and search.", "id": "Penemuan dan pencarian film." },
+    { "en": "Movie details including synopsis, ratings, release date, budget, and runtime.", "id": "Detail film yang mencakup sinopsis, rating, tanggal rilis, anggaran, dan durasi." },
+    { "en": "Movie trailers and videos.", "id": "Trailer dan video film." },
+    { "en": "Favorite movies.", "id": "Film favorit." },
+    { "en": "Local data persistence using Room.", "id": "Penyimpanan data lokal menggunakan Room." },
+    { "en": "AdMob integration.", "id": "Integrasi AdMob." }
+  ],
+  "statusNote": { "en": "Published on Google Play Store.", "id": "Telah dipublikasikan di Google Play Store." },
+  "contribution": { "en": "Personal project: responsible for application development, architecture, technical implementation, and feature development.", "id": "Proyek personal: bertanggung jawab atas pengembangan aplikasi, arsitektur, implementasi teknis, dan pengembangan fitur." },
+  "verificationNote": { "en": "Collection functionality is still being verified and is intentionally not listed as a public feature.", "id": "Fungsi Collection masih diverifikasi dan sengaja tidak dicantumkan sebagai fitur publik." }
+}

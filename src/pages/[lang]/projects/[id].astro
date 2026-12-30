@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ActivityHistory from '../../../components/ActivityHistory.astro';
+import { getPortfolio, type Language } from '../../../lib/content';
+import { copy } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  const { projects } = await getPortfolio();
+  return ['en', 'id'].flatMap(lang => projects.filter(p => p.data.status === 'published').map(project => ({ params: { lang, id: project.data.id }, props: { project } })));
+}
+const lang = Astro.params.lang as Language; const t = copy[lang]; const { project } = Astro.props;
+const { technologies, activities } = await getPortfolio();
+const techs = project.data.technologyIds.map((id: string) => technologies.find(x => x.data.id === id)).filter(Boolean);
+---
+<SiteLayout lang={lang} title={`${project.data.title[lang]} — Dede Kurniawan`} description={project.data.summary[lang]}>
+  <article class="shell"><header class="page-heading"><a href={`/${lang}/projects/`}>← {t.back}</a><p class="card-meta">{t.category[project.data.category]}</p><h1>{project.data.title[lang]}</h1><p>{project.data.summary[lang]}</p></header>
+    {project.data.clientContext && <section class="section"><h2>{t.projectContext}</h2><p>{project.data.clientContext[lang]}</p></section>}
+    {project.data.problem && <section class="section"><h2>{t.problem}</h2><p>{project.data.problem[lang]}</p></section>}
+    {project.data.scope && <section class="section"><h2>{t.scope}</h2><p>{project.data.scope[lang]}</p></section>}
+    {project.data.workflow?.length && <section class="section"><h2>{t.workflow}</h2><ol>{project.data.workflow.map((step: { en: string; id: string }) => <li>{step[lang]}</li>)}</ol></section>}
+    {project.data.features?.length && <section class="section"><h2>{t.features}</h2><ul>{project.data.features.map((feature: { en: string; id: string }) => <li>{feature[lang]}</li>)}</ul></section>}
+    {techs.length > 0 && <section class="section"><h2>{t.skills}</h2><div class="tag-list">{techs.map((tech: any) => <span class="tag">{tech.data.name[lang]}</span>)}</div></section>}
+    {project.data.role && <section class="section"><h2>{t.role}</h2><p>{project.data.role[lang]}</p></section>}
+    {project.data.contributions?.length ? <section class="section"><h2>{t.contribution}</h2><ul>{project.data.contributions.map((item: { en: string; id: string }) => <li>{item[lang]}</li>)}</ul></section> : project.data.contribution && <section class="section"><h2>{t.contribution}</h2><p>{project.data.contribution[lang]}</p></section>}
+    {project.data.outcome && <section class="section"><h2>{t.outcome}</h2><p>{project.data.outcome[lang]}</p></section>}
+    {project.data.links?.length && <section class="section"><h2>{t.links}</h2><ul>{project.data.links.map((link: { label: { en: string; id: string }; url: string }) => <li><a href={link.url} target="_blank" rel="noreferrer">{link.label[lang]}</a></li>)}</ul></section>}
+    {project.data.statusNote && <aside class="notice">{project.data.statusNote[lang]}</aside>}
+    <section class="section"><ActivityHistory lang={lang} entityId={project.data.id} activities={activities} /></section>
+  </article>
+</SiteLayout>
